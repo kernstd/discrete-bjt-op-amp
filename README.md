@@ -4,7 +4,7 @@ A 7 transistor discrete op-amp built from scratch, analyzed using ATmega2560 C, 
 
 ## Circuit Architecture
 1. Q1, Q2, Q3, Q4, Q7 = NPN PN2222, Q5 & Q6 = PNP 2N2907
-2. Differential Amplifier (Q1, Q2, R1, Pot): Converts the voltage difference between the non-inverting (+, Q1 Base -> 1k base-current limiting R1 -> 10k Potentiometer) and inverting (-, Q2 Base) inputs into a differential current split
+2. Differential Input Pair (Q1, Q2, R1, Pot): Converts the voltage difference between the non-inverting (+, Q1 Base -> 1k base-current limiting R1 -> 10k Potentiometer) and inverting (-, Q2 Base) inputs into a differential current split
 3. Tail Current Mirror (Q3, Q4, R2): With Reference-current setting R2 (4.7k) setting I_ref, the mirror absorbs common-mode voltage swings to resist changes in current keeping it constant (as long as output voltage stays in active region), outputs to the emitters of Q1 & Q2
 4. Load Current Mirror (Q5 & Q6): Similar to tail mirror, cancels common noise and resists differential changes in Q1 & Q2 collector current creating large voltage swings and forces it to Q7 base
 5. Emitter Follower Output (Q7, R3): With emitter bias resistor R3 (2.2k), the emitter follower buffers the voltage swings from the gain stages, providing low output impedance and high current gain to drive external loads and the feedback network (feeds a portion of the output signal back to Q2 Base, trading the massive open-loop gain for precise stable gain) without dragging down the voltage
