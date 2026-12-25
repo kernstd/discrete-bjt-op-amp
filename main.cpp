@@ -13,8 +13,8 @@
 
     while (1)
     {
-      uint16_t adc_inval = adc_read(0);                          // read input voltage
-      uint16_t adc_outval = adc_read(1);                         // read output voltage
+      uint16_t adc_inval = adc_read(0);                          // read input voltage on A0
+      uint16_t adc_outval = adc_read(1);                         // read output voltage on A1
       uint16_t mvin = ((uint32_t)adc_inval * 5000) / 1023;         // convert corresponding adc value to voltage
       uint16_t mvout = ((uint32_t)adc_outval * 5000) / 1023;     
       
